@@ -4,7 +4,7 @@ This guide goes from a fresh clone to a working cabinet, then explains every con
 values for your own hardware.
 
 All config files are JSON with `//` comments and trailing commas allowed. Your real files
-(`config/games.json`, `seats.json`, `emulators.json`, `wheels.json`, `boot-select.json`) are ignored by git, so
+(`config/games.json`, `seats.json`, `emulators.json`, `wheels.json`) are ignored by git, so
 they never get committed. The `*.example.json` files are the templates.
 
 ## Quick start
@@ -209,18 +209,6 @@ Only needed for Xbox 360 Wireless Racing Wheels through [x360-wheel-ffb](https:/
 Copy its `config/wheels.example.json` here and see its README. When this file exists, the launcher starts the hub
 from `tools\wheelhub\` and stops it on quit. Seats on the hub use `"joystick": "col01"` / `"col02"`.
 
-## config/boot-select.json (optional)
-
-For a PC that should boot into the launcher or into something else depending on which screen is on. BootSelect waits
-for the primary display's resolution to settle, then runs the matching profile's `run` list (paths or URLs such as
-`steam://rungameid/<id>`). See `config/boot-select.example.json`. To start it at logon, put a shortcut to
-`scripts\boot-select.cmd` in `shell:startup`.
-
-## config/atgames-mouse.json (optional)
-
-For AtGamesMouse: the USB `vendorId` / `productId` (hex) of a controller, and which two of its buttons act as the
-left and right mouse buttons.
-
 ## Arcade settings and saves
 
 Arcade games keep coin, difficulty and link settings in their own test/operator menus, separately for each copy:
@@ -243,7 +231,7 @@ Killing it loses the changes. After changing link settings, restart both seats t
 - **Windows Firewall prompt:** emulators that open a network port ask once. Same-PC linking runs over loopback and
   doesn't need the rule, but the prompt steals focus until it's answered.
 - **A freshly built exe or DLL is blocked** (Smart App Control / Code Integrity): Windows sometimes blocks a brand-new
-  unsigned build for a moment; starting it again usually works. `scripts\boot-select.cmd` retries for that reason.
+  unsigned build for a moment; starting it again usually works.
 - **Settings made from a sandboxed/packaged app don't stick:** apps installed as MSIX packages can have their
   `%APPDATA%` writes redirected into the package's folder, so the emulator never sees them. Make emulator settings
   from a normal desktop session.

@@ -167,15 +167,9 @@ Optional: `tools\sdl2\SDL2.dll` (x64) lets the Flycast runner list SDL joysticks
 | `scripts\padlog.ps1` | Logs XInput slots 0 and 1 (steering, pedals, buttons) to check mappings. |
 | `scripts\xinput-press.ps1`, `xinput-axis.ps1` | Fake pad presses / axes through `xinput-inject`. |
 | `scripts\tp-seat-names.ps1` | Patches a TeknoParrot copy's fixed names for seat 2 (with `seat-names`). |
-| `scripts\boot-select.cmd` | Starts BootSelect at logon, retrying if Windows blocks it on the first try. |
 
-## Other programs in the solution
-
-- **BootSelect** (`src\BootSelect`): run at logon. It waits for the primary display to settle, then starts the
-  profile that matches its resolution (`config\boot-select.json`; example in `config\boot-select.example.json`).
-  This lets one PC boot into the racing launcher or into something else depending on which screen is on.
-- **AtGamesMouse** (`src\AtGamesMouse`): a tray app that turns two buttons of one USB controller (by VID/PID) into
-  left/right mouse buttons, through Raw Input (`config\atgames-mouse.json`).
+To boot one PC into the launcher or into something else depending on which screen is on, see
+[cabinet-boot-select](https://github.com/C0DED00D/cabinet-boot-select).
 
 ## Things worth knowing
 

@@ -27,7 +27,6 @@ obj/
 # config: examples and generic settings only; your real games/seats/emulators/wheels/boot files stay private.
 /config/*
 !/config/*.example.json
-!/config/atgames-mouse.json
 !/config/flycast-mappings/
 
 # scripts: generic tools only (the rest are game-specific or personal).
@@ -37,7 +36,6 @@ obj/
 !/scripts/xinput-press.ps1
 !/scripts/xinput-axis.ps1
 !/scripts/tp-seat-names.ps1
-!/scripts/boot-select.cmd
 !/scripts/build-wheelhub.ps1
 !/scripts/pre-commit
 !/scripts/setup.ps1
