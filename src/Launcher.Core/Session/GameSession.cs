@@ -121,12 +121,17 @@ public sealed class GameSession : IDisposable
     async Task AdoptAsync(InstancePlan inst)
     {
         var name = inst.AdoptProcess!;
+        var key = name.ToLowerInvariant();
+        lock (AdoptOwners) AdoptOwners[key] = this;
         var wait = inst.AdoptWait > TimeSpan.Zero ? inst.AdoptWait : TimeSpan.FromMinutes(3);
         var deadline = DateTime.UtcNow + wait;
         Log.Info($"  {inst.Label}: waiting up to {wait.TotalSeconds:0}s for {name}.exe");
         Process? p = null;
         while (DateTime.UtcNow < deadline)
         {
+            // Ended, and a newer session now waits for the same game (game restarted from the menu while Steam was
+            // still starting it): the game is that session's now, so don't close it when it appears.
+            if (HasEnded && !OwnsAdopt(key)) return;
             p = Process.GetProcessesByName(name).OrderBy(StartTimeOrMax).FirstOrDefault();
             if (p != null) break;
             await Task.Delay(500);
@@ -138,6 +143,7 @@ public sealed class GameSession : IDisposable
         }
         if (HasEnded)
         {
+            if (!OwnsAdopt(key)) return;
             Log.Info($"  {inst.Label}: {name}.exe (pid {p.Id}) started after the session ended; closing it");
             await CloseAsync([p]);
             return;
@@ -155,6 +161,14 @@ public sealed class GameSession : IDisposable
             OnInstanceExited(inst, p);
         }
         catch (OperationCanceledException) { }
+    }
+
+    /// <summary>Latest session waiting for each adopted process name (lower case).</summary>
+    static readonly Dictionary<string, GameSession> AdoptOwners = [];
+
+    bool OwnsAdopt(string key)
+    {
+        lock (AdoptOwners) return AdoptOwners.TryGetValue(key, out var s) && ReferenceEquals(s, this);
     }
 
     /// <summary>A game started by Steam may open behind the launcher's busy cover: bring its window to the front once.</summary>
